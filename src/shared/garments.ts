@@ -3,11 +3,48 @@
  * don't have real photos yet. Each returns an SVG data URL on a warm
  * studio-paper background so it sits next to real enhanced photos.
  */
-type Kind = 'coat' | 'shirt' | 'dress' | 'bag' | 'shoes' | 'scarf' | 'pants' | 'sweater' | 'blazer';
+export type Kind =
+  | 'coat'
+  | 'shirt'
+  | 'dress'
+  | 'bag'
+  | 'shoes'
+  | 'scarf'
+  | 'pants'
+  | 'sweater'
+  | 'blazer'
+  | 'skirt'
+  | 'tee'
+  | 'boots'
+  | 'hat'
+  | 'vest';
 
 const BG = '#efe7da';
 
 const shapes: Record<Kind, (c: string, a: string) => string> = {
+  skirt: (c, a) => `
+    <path d="M138 110 L262 110 L304 340 Q200 360 96 340 Z" fill="${c}"/>
+    <rect x="136" y="96" width="128" height="20" fill="${a}"/>
+    <path d="M150 140 L130 340 M176 140 L168 346 M200 140 L200 350 M224 140 L232 346 M250 140 L270 340" stroke="${a}" stroke-width="3" opacity=".35"/>`,
+  tee: (c, a) => `
+    <path d="M160 90 L110 104 L70 160 L108 184 L126 160 L128 340 L272 340 L274 160 L292 184 L330 160 L290 104 L240 90 C232 112 168 112 160 90 Z" fill="${c}"/>
+    <path d="M160 90 C168 112 232 112 240 90" stroke="${a}" stroke-width="7" fill="none" opacity=".6"/>
+    <rect x="160" y="190" width="80" height="44" rx="6" fill="${a}" opacity=".35"/>`,
+  boots: (c, a) => `
+    <path d="M110 80 L170 80 L172 270 C200 280 230 286 246 300 L246 330 L100 330 L104 270 Z" fill="${c}"/>
+    <path d="M220 90 L280 90 L282 270 C310 280 340 286 352 300 L352 330 L210 330 L214 270 Z" fill="${c}" opacity=".85"/>
+    <rect x="100" y="330" width="146" height="12" fill="${a}"/><rect x="210" y="330" width="142" height="12" fill="${a}"/>
+    <rect x="110" y="80" width="60" height="14" fill="${a}" opacity=".5"/><rect x="220" y="90" width="60" height="14" fill="${a}" opacity=".5"/>`,
+  hat: (c, a) => `
+    <ellipse cx="200" cy="270" rx="160" ry="44" fill="${c}"/>
+    <path d="M124 262 C124 150 150 120 200 120 C250 120 276 150 276 262 Z" fill="${c}"/>
+    <path d="M128 226 C170 240 230 240 272 226 L274 250 C230 264 170 264 126 250 Z" fill="${a}"/>
+    <path d="M170 130 Q200 150 230 130" stroke="${a}" stroke-width="3" fill="none" opacity=".4"/>`,
+  vest: (c, a) => `
+    <path d="M150 80 L124 96 L120 180 L132 340 L268 340 L280 180 L276 96 L250 80 L222 160 L200 210 L178 160 Z" fill="${c}"/>
+    <path d="M150 80 L178 160 L200 210 L200 340" stroke="${a}" stroke-width="3" fill="none"/>
+    <circle cx="210" cy="240" r="5" fill="${a}"/><circle cx="210" cy="276" r="5" fill="${a}"/><circle cx="210" cy="312" r="5" fill="${a}"/>
+    <path d="M140 280 L176 280 M224 280 L260 280" stroke="${a}" stroke-width="4"/>`,
   coat: (c, a) => `
     <path d="M150 70 L120 78 L78 110 L62 330 L92 336 L104 190 L108 380 L292 380 L296 190 L308 336 L338 330 L322 110 L280 78 L250 70 L200 120 Z" fill="${c}"/>
     <path d="M150 70 L200 120 L250 70 L236 66 L200 104 L164 66 Z" fill="${a}"/>
@@ -52,6 +89,24 @@ const shapes: Record<Kind, (c: string, a: string) => string> = {
     <path d="M160 76 C170 96 230 96 240 76" stroke="${a}" stroke-width="8" fill="none" opacity=".6"/>
     <path d="M170 130 L170 290 M200 130 L200 290 M230 130 L230 290" stroke="${a}" stroke-width="4" stroke-dasharray="10 8" opacity=".5"/>`,
 };
+
+/**
+ * A flat-lay "closet cover": three pieces from the closet arranged on a
+ * backdrop, used as the closet's first photo when there's no outfit shot.
+ */
+export function flatlay(backdrop: string, pieces: [Kind, string, string][]): string {
+  const spots = [
+    'translate(10 40) scale(.62) rotate(-8 200 225)',
+    'translate(170 20) scale(.62) rotate(7 200 225)',
+    'translate(90 230) scale(.62) rotate(-3 200 225)',
+  ];
+  const body = pieces
+    .slice(0, 3)
+    .map(([k, c, a], i) => `<g transform="${spots[i]}">${shapes[k](c, a)}</g>`)
+    .join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 525"><rect width="420" height="525" fill="${backdrop}"/>${body}</svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
 
 export function garment(kind: Kind, color: string, accent = '#3a2a1e'): string {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 450"><rect width="400" height="450" fill="${BG}"/><ellipse cx="200" cy="400" rx="140" ry="12" fill="#000" opacity=".06"/>${shapes[kind](

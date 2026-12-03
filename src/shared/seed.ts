@@ -1,6 +1,7 @@
 import { garment } from './garments';
 import { img } from './asset';
 import type { Closet } from './types';
+import { MORE_CLOSETS } from './seedMore';
 
 const DAY = 86_400_000;
 const now = Date.now();
@@ -100,4 +101,5 @@ export const SEED_CLOSETS: Closet[] = [
       { id: 'd4', title: 'Carpenter jeans', category: 'Pants', size: 'M', price: 40, image: garment('pants', '#5b6f8f', '#2c3a4f') },
     ],
   },
+  ...MORE_CLOSETS,
 ];
