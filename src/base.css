@@ -1,0 +1,43 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; }
+button { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+
+/* ---------- Home (brand chooser) ---------- */
+.theme-home { background: #fff; }
+.home { min-height: 100dvh; display: grid; grid-template-rows: 1fr 1fr; position: relative; }
+@media (min-width: 800px) { .home { grid-template-rows: none; grid-template-columns: 1fr 1fr; } }
+.home__half {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  gap: 14px; padding: 32px 24px; text-decoration: none;
+}
+.home__shop { background: #fff; color: #0a0a0a; align-items: center; text-align: center; }
+.home__wm { font: italic 900 clamp(44px, 12vw, 84px) / 1 'Archivo', sans-serif; letter-spacing: -0.04em; }
+.home__hunt { display: flex; gap: 14px; align-items: center; font: italic 900 22px 'Archivo', sans-serif; letter-spacing: .4em; margin-top: -8px; }
+.home__hunt i { width: 44px; height: 3px; background: currentColor; }
+.home__line { display: block; }
+.home__line--serif { font: 900 clamp(40px, 9vw, 64px) / .95 'Playfair Display', Georgia, serif; letter-spacing: -.02em; }
+.home__go--pill {
+  background: #0a0a0a; color: #fff; padding: 14px 30px; border-radius: 999px;
+  font: italic 600 20px 'Playfair Display', Georgia, serif;
+}
+.home__sell {
+  background: #c4161c; color: #f3e8d2;
+  background-image: radial-gradient(circle at 80% 90%, rgba(0,0,0,.25), transparent 55%);
+}
+.home__sellmark b { font: italic 900 34px 'Archivo', sans-serif; text-shadow: 2px 2px 0 #111; }
+.home__sellmark em { font: italic 900 22px 'Archivo', sans-serif; background: #f3e8d2; color: #111; padding: 2px 10px; display: inline-block; transform: rotate(-2deg); }
+.home__line--cond {
+  font: 400 clamp(46px, 11vw, 72px) / .95 'Anton', Impact, sans-serif;
+  background: #f3e8d2; color: #111; padding: 12px 16px; transform: rotate(-1.5deg);
+  box-shadow: 4px 5px 0 rgba(0,0,0,.25);
+}
+.home__go--tape { background: #111; color: #f3e8d2; padding: 8px 14px; font: 400 22px 'Permanent Marker', cursive; transform: rotate(1deg); }
+.home__reset {
+  position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,.35); color: #fff;
+  border: 0; border-radius: 6px; font-size: 12px; padding: 4px 8px; cursor: pointer;
+}
