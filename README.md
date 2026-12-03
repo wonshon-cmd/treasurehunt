@@ -35,3 +35,6 @@ Open http://localhost:5173. Swipes work with touch, mouse drag, the buttons, or 
 ## Notes
 - No backend yet. Data lives in `localStorage` (`src/shared/store.ts`), so a closet published in `/sell` shows up in `/shop` on the same browser. Swap the `store` functions for API calls when there's a server.
 - Four demo closets are seeded in `src/shared/seed.ts`. "reset demo data" on the home page restores them.
+
+## Photo credits
+Demo closet photos in `public/img/closets/` are CC0 (public domain) images from [StockSnap](https://stocksnap.io), found through [Openverse](https://openverse.org) and cropped to 4:5.

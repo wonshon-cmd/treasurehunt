@@ -15,7 +15,7 @@ interface State {
   sellerName: string;
 }
 
-const KEY = 'treasurehunt.v3';
+const KEY = 'treasurehunt.v4';
 
 function load(): State {
   try {

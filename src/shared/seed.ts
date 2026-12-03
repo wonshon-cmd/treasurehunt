@@ -1,4 +1,3 @@
-import { garment } from './garments';
 import { img } from './asset';
 import type { Closet } from './types';
 import { MORE_CLOSETS } from './seedMore';
@@ -24,8 +23,8 @@ export const SEED_CLOSETS: Closet[] = [
       { id: 'g2', title: 'Cable-knit fisherman sweater', category: 'Sweater', size: 'S', price: 59, image: img('sweater.jpg') },
       { id: 'g3', title: 'Wool plaid mini skirt', category: 'Skirt', size: 'S', price: 42, image: img('skirt.jpg') },
       { id: 'g4', title: 'Raw denim straight jeans', category: 'Pants', size: 'S', price: 48, image: img('jeans.jpg') },
-      { id: 'g5', title: 'Camel wool coat', category: 'Coat', size: 'S', price: 96, image: garment('coat', '#b08a5a') },
-      { id: 'g6', title: 'Silk paisley scarf', category: 'Accessory', size: 'S', price: 22, image: garment('scarf', '#7a2e2a', '#e2c79a') },
+      { id: 'g5', title: "Belted trench coat", category: 'Coat', size: 'S', price: 96, image: img('closets/g5.jpg') },
+      { id: 'g6', title: "Tartan wool scarf", category: 'Accessory', size: 'S', price: 22, image: img('closets/g6.jpg') },
     ],
   },
   {
@@ -41,10 +40,10 @@ export const SEED_CLOSETS: Closet[] = [
     createdAt: now - 2 * DAY,
     items: [
       { id: 'm1', title: 'Chunky cream crewneck', category: 'Sweater', size: 'M', price: 54, image: img('sweater.jpg') },
-      { id: 'm2', title: "Faded '90s mom jeans", category: 'Pants', size: 'M', price: 46, image: garment('pants', '#4d6280', '#2c3a4f') },
-      { id: 'm3', title: 'Black slip dress', category: 'Dress', size: 'M', price: 52, image: garment('dress', '#1b1b1b', '#555') },
-      { id: 'm4', title: 'Oversized charcoal blazer', category: 'Jacket', size: 'M', price: 64, image: garment('blazer', '#3b3b3e', '#111') },
-      { id: 'm5', title: 'Leather shoulder bag', category: 'Bag', size: 'M', price: 58, image: garment('bag', '#5a3422', '#2a170e') },
+      { id: 'm2', title: "Faded '90s mom jeans", category: 'Pants', size: 'M', price: 46, image: img('closets/m2.jpg') },
+      { id: 'm3', title: "Black satin mini skirt", category: 'Skirt', size: 'M', price: 52, image: img('closets/m3.jpg') },
+      { id: 'm4', title: "Grey slouchy cardigan", category: 'Sweater', size: 'M', price: 64, image: img('closets/m4.jpg') },
+      { id: 'm5', title: "Floral leather shoulder bag", category: 'Bag', size: 'M', price: 58, image: img('closets/m5.jpg') },
     ],
   },
   {
@@ -60,9 +59,9 @@ export const SEED_CLOSETS: Closet[] = [
     createdAt: now - 3 * DAY,
     items: [
       { id: 'p1', title: 'Rust suede rancher jacket', category: 'Jacket', size: 'L', price: 84, image: img('jacket.jpg') },
-      { id: 'p2', title: 'Flannel work shirt', category: 'Shirt', size: 'L', price: 32, image: garment('shirt', '#7b3b2b', '#2b1a12') },
-      { id: 'p3', title: 'Tobacco wool blazer', category: 'Jacket', size: 'L', price: 68, image: garment('blazer', '#6b4a2e', '#2b1a12') },
-      { id: 'p4', title: 'Penny loafers', category: 'Shoes', size: 'L', price: 44, image: garment('shoes', '#4a2618', '#1a0c06') },
+      { id: 'p2', title: "Faded denim work shirt", category: 'Shirt', size: 'L', price: 32, image: img('closets/p2.jpg') },
+      { id: 'p3', title: "Grey wool blazer", category: 'Jacket', size: 'L', price: 68, image: img('closets/p3.jpg') },
+      { id: 'p4', title: "Leather brogues & silk tie", category: 'Shoes', size: 'L', price: 44, image: img('closets/p4.jpg') },
     ],
   },
   {
@@ -74,13 +73,13 @@ export const SEED_CLOSETS: Closet[] = [
     city: 'Chicago',
     size: 'S',
     vibes: ['Romantic', 'Boho', '70s'],
-    cover: garment('dress', '#9c4a3a', '#e9cfa5'),
+    cover: img('closets/aunt-bea-cover.jpg'),
     createdAt: now - 4 * DAY,
     items: [
-      { id: 'a1', title: 'Prairie maxi dress', category: 'Dress', size: 'S', price: 62, image: garment('dress', '#9c4a3a', '#e9cfa5') },
-      { id: 'a2', title: 'Embroidered peasant blouse', category: 'Shirt', size: 'S', price: 36, image: garment('shirt', '#f3ead8', '#b0563d') },
-      { id: 'a3', title: 'Mohair cardigan', category: 'Sweater', size: 'S', price: 48, image: garment('sweater', '#c59a6a', '#6b4a2e') },
-      { id: 'a4', title: 'Fringe suede bag', category: 'Bag', size: 'S', price: 40, image: garment('bag', '#9a6a3e', '#4a2e18') },
+      { id: 'a1', title: "White cotton prairie dress", category: 'Dress', size: 'S', price: 62, image: img('closets/a1.jpg') },
+      { id: 'a2', title: "Navy ditsy floral dress", category: 'Dress', size: 'S', price: 36, image: img('closets/a2.jpg') },
+      { id: 'a3', title: "Coral straw sun hat", category: 'Accessory', size: 'S', price: 48, image: img('closets/a3.jpg') },
+      { id: 'a4', title: "Woven straw market bag", category: 'Bag', size: 'S', price: 40, image: img('closets/a4.jpg') },
     ],
   },
   {
@@ -92,13 +91,13 @@ export const SEED_CLOSETS: Closet[] = [
     city: 'Seattle',
     size: 'M',
     vibes: ['90s', 'Minimal', 'Workwear'],
-    cover: garment('coat', '#3d4a3a', '#1c231b'),
+    cover: img('closets/dad-mike-cover.jpg'),
     createdAt: now - 5 * DAY,
     items: [
-      { id: 'd1', title: 'Olive field coat', category: 'Coat', size: 'M', price: 72, image: garment('coat', '#3d4a3a', '#1c231b') },
-      { id: 'd2', title: 'Oxford button-down', category: 'Shirt', size: 'M', price: 26, image: garment('shirt', '#cfd8e6', '#4a5a74') },
-      { id: 'd3', title: 'Navy shetland crewneck', category: 'Sweater', size: 'M', price: 44, image: garment('sweater', '#1f2a44', '#0d1322') },
-      { id: 'd4', title: 'Carpenter jeans', category: 'Pants', size: 'M', price: 40, image: garment('pants', '#5b6f8f', '#2c3a4f') },
+      { id: 'd1', title: "Brown canvas field jacket", category: 'Coat', size: 'M', price: 72, image: img('closets/d1.jpg') },
+      { id: 'd2', title: "Chambray shirt & leather belt", category: 'Shirt', size: 'M', price: 26, image: img('closets/d2.jpg') },
+      { id: 'd3', title: "Dark rinse straight jeans", category: 'Pants', size: 'M', price: 44, image: img('closets/d3.jpg') },
+      { id: 'd4', title: "Lace-up work boots", category: 'Shoes', size: 'M', price: 40, image: img('closets/d4.jpg') },
     ],
   },
   ...MORE_CLOSETS,
