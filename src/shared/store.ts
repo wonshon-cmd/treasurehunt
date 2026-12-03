@@ -92,8 +92,12 @@ export const store = {
     return order;
   },
   resetDemo() {
-    localStorage.removeItem(KEY);
-    state = load();
+    try {
+      localStorage.removeItem(KEY);
+    } catch {
+      /* storage unavailable */
+    }
+    state = { closets: SEED_CLOSETS, profile: null, seen: [], orders: [], sellerName: '' };
     listeners.forEach((l) => l());
   },
 };

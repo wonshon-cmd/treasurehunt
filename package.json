@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc -b && vite build",
-    "preview": "vite preview --host"
+    "preview": "vite preview --host",
+    "build:web": "tsc -b && VITE_ROUTER=memory vite build --base ./ --outDir dist-web && node scripts/inline.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

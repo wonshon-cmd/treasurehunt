@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { img } from '../shared/asset';
 import { Link, Route, Routes } from 'react-router-dom';
 import { useStore } from '../shared/store';
 import { money, SELLER_CUT } from '../shared/logic';
@@ -54,7 +55,7 @@ function SellerHome() {
           <br />
           cash.
         </h1>
-        <img className="s-poster__img" src="/img/closet-rail.jpg" alt="Vintage suede jacket hanging in a closet" />
+        <img className="s-poster__img" src={img('closet-rail.jpg')} alt="Vintage suede jacket hanging in a closet" />
         <p className="s-paper s-paper--b s-strap">Just take pictures.</p>
       </section>
 

@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { img } from '../shared/asset';
 import { Link } from 'react-router-dom';
 import { enhancePhoto } from '../shared/enhance';
 import { autoPrice, closetName, defaultGender, money, SELLER_CUT, uid } from '../shared/logic';
@@ -21,10 +22,10 @@ import { SellLogo } from './SellerApp';
 type Step = 'who' | 'shoot' | 'review' | 'live';
 
 const SAMPLES: { url: string; category: Category; title: string }[] = [
-  { url: '/img/jacket.jpg', category: 'Jacket', title: 'Suede jacket' },
-  { url: '/img/sweater.jpg', category: 'Sweater', title: 'Cable-knit sweater' },
-  { url: '/img/skirt.jpg', category: 'Skirt', title: 'Plaid skirt' },
-  { url: '/img/jeans.jpg', category: 'Pants', title: 'Straight jeans' },
+  { url: img('jacket.jpg'), category: 'Jacket', title: 'Suede jacket' },
+  { url: img('sweater.jpg'), category: 'Sweater', title: 'Cable-knit sweater' },
+  { url: img('skirt.jpg'), category: 'Skirt', title: 'Plaid skirt' },
+  { url: img('jeans.jpg'), category: 'Pants', title: 'Straight jeans' },
 ];
 
 /** who → shoot → review → live */
